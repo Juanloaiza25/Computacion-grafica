@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller N°1 · Física Computacional</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-toggle">
+      <div class="brand-mini">
+        <div class="brand-dot"></div>
+        <span class="brand-name">TALLER N°1</span>
+      </div>
+      <button class="toggle-btn" onclick="toggleSidebar()" title="Colapsar menú">
+        <span class="material-symbols-rounded">chevron_left</span>
+      </button>
+    </div>
+
+    <div class="logo">
+      <div class="logo-badge">
+        <span class="material-symbols-rounded" style="font-size:10px;">science</span>
+        TALLER N°1
+      </div>
+      <h1>Física<br>Computacional</h1>
+      <p>Python · Computación Gráfica</p>
+    </div>
+
+    <div class="nav-label">Ejercicios</div>
+
+    <button class="nav-btn active" onclick="showPanel('home')" data-tip="Inicio">
+      <span class="icon-wrap"><span class="material-symbols-rounded">home</span></span>
+      <span class="btn-label">Inicio</span>
+      <span class="num">00</span>
+    </button>
+    <button class="nav-btn" onclick="showPanel('p1')" data-tip="Caída Libre">
+      <span class="icon-wrap"><span class="material-symbols-rounded">arrow_downward</span></span>
+      <span class="btn-label">Caída Libre</span>
+      <span class="num">01</span>
+    </button>
+    <button class="nav-btn" onclick="showPanel('p2')" data-tip="Conversión">
+      <span class="icon-wrap"><span class="material-symbols-rounded">swap_horiz</span></span>
+      <span class="btn-label">Conversión Velocidad</span>
+      <span class="num">02</span>
+    </button>
+    <button class="nav-btn" onclick="showPanel('p3')" data-tip="MRUA">
+      <span class="icon-wrap"><span class="material-symbols-rounded">trending_up</span></span>
+      <span class="btn-label">Desplazamiento MRUA</span>
+      <span class="num">03</span>
+    </button>
+    <button class="nav-btn" onclick="showPanel('p4')" data-tip="Suma Vectores">
+      <span class="icon-wrap"><span class="material-symbols-rounded">add</span></span>
+      <span class="btn-label">Suma de Vectores</span>
+      <span class="num">04</span>
+    </button>
+    <button class="nav-btn" onclick="showPanel('p5')" data-tip="Producto Escalar">
+      <span class="icon-wrap"><span class="material-symbols-rounded">close</span></span>
+      <span class="btn-label">Producto Escalar</span>
+      <span class="num">05</span>
+    </button>
+    <button class="nav-btn" onclick="showPanel('p6')" data-tip="Proyectil">
+      <span class="icon-wrap"><span class="material-symbols-rounded">rocket_launch</span></span>
+      <span class="btn-label">Lanzamiento Proyectil</span>
+      <span class="num">06</span>
+    </button>
+
+    <div class="sidebar-footer">
+      <p>g = 9.81 m/s² · <span>Python</span></p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HOME -->
+    <div class="panel active" id="panel-home">
+      <div class="page-header">
+        <div>
+          <h2>Bienvenido</h2>
+          <p>g = 9.81 m/s² · Sin resistencia del aire</p>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-top:16px;max-width:540px;line-height:1.7;">
+        Selecciona un ejercicio del menú lateral o haz clic en una tarjeta para comenzar.
+      </p>
+      <div class="welcome-grid">
+        <div class="welcome-card" onclick="showPanel('p1')">
+          <div class="wc-icon"><span class="material-symbols-rounded">arrow_downward</span></div>
+          <div class="wc-title">Caída Libre</div>
+          <div class="wc-desc">t = √(2h/g)</div>
+        </div>
+        <div class="welcome-card" onclick="showPanel('p2')">
+          <div class="wc-icon"><span class="material-symbols-rounded">swap_horiz</span></div>
+          <div class="wc-title">Conversión</div>
+          <div class="wc-desc">km/h ↔ m/s</div>
+        </div>
+        <div class="welcome-card" onclick="showPanel('p3')">
+          <div class="wc-icon"><span class="material-symbols-rounded">trending_up</span></div>
+          <div class="wc-title">MRUA</div>
+          <div class="wc-desc">s = ut + ½at²</div>
+        </div>
+        <div class="welcome-card" onclick="showPanel('p4')">
+          <div class="wc-icon"><span class="material-symbols-rounded">add</span></div>
+          <div class="wc-title">Suma Vectores</div>
+          <div class="wc-desc">[x₁,y₁] + [x₂,y₂]</div>
+        </div>
+        <div class="welcome-card" onclick="showPanel('p5')">
+          <div class="wc-icon"><span class="material-symbols-rounded">close</span></div>
+          <div class="wc-title">Producto Escalar</div>
+          <div class="wc-desc">v1·v2 / ángulo θ</div>
+        </div>
+        <div class="welcome-card" onclick="showPanel('p6')">
+          <div class="wc-icon"><span class="material-symbols-rounded">rocket_launch</span></div>
+          <div class="wc-title">Proyectil</div>
+          <div class="wc-desc">R y H máximos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTO 1 -->
+    <div class="panel" id="panel-p1">
+      <div class="page-header">
+        <div><h2>Caída Libre</h2><p>Tiempo desde una altura sin resistencia del aire</p></div>
+        <div class="formula-pill">t = √(2h / g)</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Altura h (metros)</label>
+          <input type="number" id="p1-h" placeholder="ej. 80" min="0" step="any">
+        </div>
+      </div>
+      <button class="btn-calc" onclick="calcP1()">
+        <span class="material-symbols-rounded">play_arrow</span> Calcular
+      </button>
+      <div class="error-msg" id="p1-err"><span class="material-symbols-rounded" style="font-size:15px;flex-shrink:0">warning</span></div>
+      <div class="result-box" id="p1-res">
+        <h3>Resultado</h3>
+        <div class="result-grid">
+          <div class="result-item"><div class="r-label">Altura ingresada</div><div class="r-value" id="p1-rh">—</div><div class="r-unit">metros</div></div>
+          <div class="result-item highlight"><div class="r-label">Tiempo de caída</div><div class="r-value" id="p1-rt">—</div><div class="r-unit">segundos</div></div>
+          <div class="result-item"><div class="r-label">Velocidad final</div><div class="r-value" id="p1-rv">—</div><div class="r-unit">m/s</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTO 2 -->
+    <div class="panel" id="panel-p2">
+      <div class="page-header">
+        <div><h2>Conversión de Velocidad</h2><p>km/h ↔ m/s</p></div>
+        <div class="formula-pill">÷ 3.6 / × 3.6</div>
+      </div>
+      <div class="radio-tabs">
+        <button class="radio-tab active" id="p2-tab1" onclick="setP2Tab(1)">km/h → m/s</button>
+        <button class="radio-tab" id="p2-tab2" onclick="setP2Tab(2)">m/s → km/h</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label id="p2-lbl">Velocidad (km/h)</label>
+          <input type="number" id="p2-v" placeholder="ej. 120" step="any">
+        </div>
+      </div>
+      <button class="btn-calc" onclick="calcP2()">
+        <span class="material-symbols-rounded">play_arrow</span> Calcular
+      </button>
+      <div class="error-msg" id="p2-err"><span class="material-symbols-rounded" style="font-size:15px;flex-shrink:0">warning</span></div>
+      <div class="result-box" id="p2-res">
+        <h3>Resultado</h3>
+        <div class="result-grid">
+          <div class="result-item"><div class="r-label">Valor ingresado</div><div class="r-value" id="p2-ri">—</div><div class="r-unit" id="p2-ru1">km/h</div></div>
+          <div class="result-item highlight"><div class="r-label">Valor convertido</div><div class="r-value" id="p2-ro">—</div><div class="r-unit" id="p2-ru2">m/s</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTO 3 -->
+    <div class="panel" id="panel-p3">
+      <div class="page-header">
+        <div><h2>Desplazamiento MRUA</h2><p>Movimiento Rectilíneo Uniformemente Acelerado</p></div>
+        <div class="formula-pill">s = ut + ½at²</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Velocidad inicial u (m/s)</label><input type="number" id="p3-u" placeholder="ej. 10" step="any"></div>
+        <div class="form-group"><label>Aceleración a (m/s²)</label><input type="number" id="p3-a" placeholder="ej. 2" step="any"></div>
+        <div class="form-group"><label>Tiempo t (segundos)</label><input type="number" id="p3-t" placeholder="ej. 5" min="0" step="any"></div>
+      </div>
+      <button class="btn-calc" onclick="calcP3()"><span class="material-symbols-rounded">play_arrow</span> Calcular</button>
+      <div class="error-msg" id="p3-err"><span class="material-symbols-rounded" style="font-size:15px;flex-shrink:0">warning</span></div>
+      <div class="result-box" id="p3-res">
+        <h3>Resultado</h3>
+        <div class="result-grid">
+          <div class="result-item"><div class="r-label">u · t</div><div class="r-value" id="p3-r1">—</div><div class="r-unit">m</div></div>
+          <div class="result-item"><div class="r-label">½ · a · t²</div><div class="r-value" id="p3-r2">—</div><div class="r-unit">m</div></div>
+          <div class="result-item highlight"><div class="r-label">Desplazamiento s</div><div class="r-value" id="p3-rs">—</div><div class="r-unit">metros</div></div>
+          <div class="result-item"><div class="r-label">Velocidad final</div><div class="r-value" id="p3-rvf">—</div><div class="r-unit">m/s</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTO 4 -->
+    <div class="panel" id="panel-p4">
+      <div class="page-header">
+        <div><h2>Suma de Vectores</h2><p>Vectores 2D representados como [x, y]</p></div>
+        <div class="formula-pill">[x₁+x₂, y₁+y₂]</div>
+      </div>
+      <div class="sub-divider">Vector 1</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Componente x₁</label><input type="number" id="p4-x1" placeholder="ej. 3" step="any"></div>
+        <div class="form-group"><label>Componente y₁</label><input type="number" id="p4-y1" placeholder="ej. 4" step="any"></div>
+      </div>
+      <div class="sub-divider">Vector 2</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Componente x₂</label><input type="number" id="p4-x2" placeholder="ej. 1" step="any"></div>
+        <div class="form-group"><label>Componente y₂</label><input type="number" id="p4-y2" placeholder="ej. 2" step="any"></div>
+      </div>
+      <button class="btn-calc" onclick="calcP4()"><span class="material-symbols-rounded">play_arrow</span> Calcular</button>
+      <div class="error-msg" id="p4-err"><span class="material-symbols-rounded" style="font-size:15px;flex-shrink:0">warning</span></div>
+      <div class="result-box" id="p4-res">
+        <h3>Resultado</h3>
+        <div class="result-grid">
+          <div class="result-item"><div class="r-label">V₁</div><div class="r-value vec-display" id="p4-rv1">—</div></div>
+          <div class="result-item"><div class="r-label">V₂</div><div class="r-value vec-display" id="p4-rv2">—</div></div>
+          <div class="result-item highlight"><div class="r-label">V₁ + V₂</div><div class="r-value vec-display" id="p4-rsum">—</div></div>
+          <div class="result-item"><div class="r-label">|V₁ + V₂|</div><div class="r-value" id="p4-rmag">—</div><div class="r-unit">magnitud</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTO 5 -->
+    <div class="panel" id="panel-p5">
+      <div class="page-header">
+        <div><h2>Producto Escalar</h2><p>Dot product y ángulo entre vectores 2D</p></div>
+        <div class="formula-pill">cos θ = (v1·v2)/(|v1||v2|)</div>
+      </div>
+      <div class="sub-divider">Vector 1</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Componente x₁</label><input type="number" id="p5-x1" placeholder="ej. 1" step="any"></div>
+        <div class="form-group"><label>Componente y₁</label><input type="number" id="p5-y1" placeholder="ej. 0" step="any"></div>
+      </div>
+      <div class="sub-divider">Vector 2</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Componente x₂</label><input type="number" id="p5-x2" placeholder="ej. 0" step="any"></div>
+        <div class="form-group"><label>Componente y₂</label><input type="number" id="p5-y2" placeholder="ej. 1" step="any"></div>
+      </div>
+      <button class="btn-calc" onclick="calcP5()"><span class="material-symbols-rounded">play_arrow</span> Calcular</button>
+      <div class="error-msg" id="p5-err"><span class="material-symbols-rounded" style="font-size:15px;flex-shrink:0">warning</span></div>
+      <div class="result-box" id="p5-res">
+        <h3>Resultado</h3>
+        <div class="result-grid">
+          <div class="result-item"><div class="r-label">V₁ · V₂</div><div class="r-value" id="p5-rdot">—</div><div class="r-unit">producto escalar</div></div>
+          <div class="result-item highlight"><div class="r-label">Ángulo θ</div><div class="r-value" id="p5-rang">—</div><div class="r-unit">grados</div></div>
+          <div class="result-item"><div class="r-label">|V₁|</div><div class="r-value" id="p5-rm1">—</div></div>
+          <div class="result-item"><div class="r-label">|V₂|</div><div class="r-value" id="p5-rm2">—</div></div>
+        </div>
+        <div class="angle-badge" id="p5-badge" style="display:none">
+          <span class="material-symbols-rounded" style="font-size:13px">square_foot</span>
+          <span id="p5-rel"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUNTO 6 -->
+    <div class="panel" id="panel-p6">
+      <div class="page-header">
+        <div><h2>Lanzamiento de Proyectil</h2><p>Alcance máximo R y altura máxima H</p></div>
+        <div class="formula-pill">R = v0²·sin(2θ)/g</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Velocidad inicial v₀ (m/s)</label><input type="number" id="p6-v0" placeholder="ej. 25" min="0" step="any"></div>
+        <div class="form-group"><label>Ángulo de lanzamiento θ (°)</label><input type="number" id="p6-ang" placeholder="ej. 45" min="1" max="89" step="any"></div>
+      </div>
+      <button class="btn-calc" onclick="calcP6()"><span class="material-symbols-rounded">play_arrow</span> Calcular</button>
+      <div class="error-msg" id="p6-err"><span class="material-symbols-rounded" style="font-size:15px;flex-shrink:0">warning</span></div>
+      <div class="result-box" id="p6-res">
+        <h3>Resultado</h3>
+        <div class="result-grid">
+          <div class="result-item highlight"><div class="r-label">Alcance máximo R</div><div class="r-value" id="p6-rr">—</div><div class="r-unit">metros</div></div>
+          <div class="result-item highlight"><div class="r-label">Altura máxima H</div><div class="r-value" id="p6-rh">—</div><div class="r-unit">metros</div></div>
+          <div class="result-item"><div class="r-label">Tiempo de vuelo</div><div class="r-value" id="p6-rt">—</div><div class="r-unit">segundos</div></div>
+          <div class="result-item"><div class="r-label">Vel. vertical</div><div class="r-value" id="p6-rvy">—</div><div class="r-unit">m/s</div></div>
+          <div class="result-item"><div class="r-label">Vel. horizontal</div><div class="r-value" id="p6-rvx">—</div><div class="r-unit">m/s</div></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const G = 9.81;
+
+/* ─── PARTICLES ─── */
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [];
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+function initStars() {
+  stars = Array.from({length:120}, () => ({
+    x:Math.random()*W, y:Math.random()*H,
+    r:Math.random()*1.2+.3, a:Math.random(),
+    speed:Math.random()*.004+.001
+  }));
+}
+function drawStars() {
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s => {
+    s.a += s.speed;
+    const alpha = (Math.sin(s.a)+1)/2*.5+.1;
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(200,220,255,${alpha})`; ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+resize(); initStars(); drawStars();
+window.addEventListener('resize', () => { resize(); initStars(); });
+
+/* ─── SIDEBAR TOGGLE ─── */
+function toggleSidebar() {
+  document.querySelector('.app').classList.toggle('collapsed');
+}
+
+/* ─── NAVIGATION ─── */
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = {home:0,p1:1,p2:2,p3:3,p4:4,p5:5,p6:6};
+  btns[map[id]].classList.add('active');
+  document.querySelectorAll('.result-box').forEach(r => r.classList.remove('show'));
+  document.querySelectorAll('.error-msg').forEach(r => r.classList.remove('show'));
+}
+
+/* ─── HELPERS ─── */
+const fmt = n => isNaN(n) ? '—' : parseFloat(n.toFixed(4)).toString();
+function showErr(id, msg) {
+  const el = document.getElementById(id);
+  const icon = el.querySelector('.material-symbols-rounded');
+  el.innerHTML = '';
+  if (icon) el.appendChild(icon);
+  el.appendChild(document.createTextNode(' ' + msg));
+  el.classList.add('show');
+}
+function hideErr(id) { document.getElementById(id).classList.remove('show'); }
+
+/* ─── BRIDGE PYWEBVIEW ─── */
+async function callPython(method, args, onSuccess) {
+  try {
+    const result = await window.pywebview.api[method](...args);
+    if (result.error) { return result.error; }
+    onSuccess(result); return null;
+  } catch(e) { return 'Error al comunicarse con Python: ' + e; }
+}
+
+/* ─── P1 ─── */
+async function calcP1() {
+  hideErr('p1-err');
+  const h = document.getElementById('p1-h').value;
+  if (h==='') { showErr('p1-err','Ingresa una altura válida ≥ 0'); return; }
+  const err = await callPython('caida_libre',[h], r => {
+    document.getElementById('p1-rh').textContent = r.altura;
+    document.getElementById('p1-rt').textContent = r.tiempo;
+    document.getElementById('p1-rv').textContent = r.velocidad;
+    document.getElementById('p1-res').classList.add('show');
+  });
+  if (err) showErr('p1-err', err);
+}
+
+/* ─── P2 ─── */
+let p2Tab = 1;
+function setP2Tab(n) {
+  p2Tab = n;
+  document.getElementById('p2-tab1').classList.toggle('active', n===1);
+  document.getElementById('p2-tab2').classList.toggle('active', n===2);
+  document.getElementById('p2-lbl').textContent = n===1 ? 'Velocidad (km/h)' : 'Velocidad (m/s)';
+  document.getElementById('p2-ru1').textContent = n===1 ? 'km/h' : 'm/s';
+  document.getElementById('p2-ru2').textContent = n===1 ? 'm/s' : 'km/h';
+  document.getElementById('p2-res').classList.remove('show');
+}
+async function calcP2() {
+  hideErr('p2-err');
+  const v = document.getElementById('p2-v').value;
+  const tipo = p2Tab===1 ? 'km_a_ms' : 'ms_a_km';
+  if (v==='') { showErr('p2-err','Ingresa un valor de velocidad válido'); return; }
+  const err = await callPython('convertir_velocidad',[v,tipo], r => {
+    document.getElementById('p2-ri').textContent = r.entrada;
+    document.getElementById('p2-ro').textContent = r.resultado;
+    document.getElementById('p2-res').classList.add('show');
+  });
+  if (err) showErr('p2-err', err);
+}
+
+/* ─── P3 ─── */
+async function calcP3() {
+  hideErr('p3-err');
+  const u=document.getElementById('p3-u').value, a=document.getElementById('p3-a').value, t=document.getElementById('p3-t').value;
+  if ([u,a,t].some(v=>v==='')) { showErr('p3-err','Completa todos los campos'); return; }
+  const err = await callPython('desplazamiento',[u,a,t], r => {
+    document.getElementById('p3-r1').textContent = r.parte1;
+    document.getElementById('p3-r2').textContent = r.parte2;
+    document.getElementById('p3-rs').textContent = r.s;
+    document.getElementById('p3-rvf').textContent = r.vf;
+    document.getElementById('p3-res').classList.add('show');
+  });
+  if (err) showErr('p3-err', err);
+}
+
+/* ─── P4 ─── */
+async function calcP4() {
+  hideErr('p4-err');
+  const x1=document.getElementById('p4-x1').value, y1=document.getElementById('p4-y1').value,
+        x2=document.getElementById('p4-x2').value, y2=document.getElementById('p4-y2').value;
+  if ([x1,y1,x2,y2].some(v=>v==='')) { showErr('p4-err','Completa los 4 componentes'); return; }
+  const err = await callPython('suma_vectores',[x1,y1,x2,y2], r => {
+    document.getElementById('p4-rv1').textContent  = `[${r.v1[0]}, ${r.v1[1]}]`;
+    document.getElementById('p4-rv2').textContent  = `[${r.v2[0]}, ${r.v2[1]}]`;
+    document.getElementById('p4-rsum').textContent = `[${r.sum[0]}, ${r.sum[1]}]`;
+    document.getElementById('p4-rmag').textContent = r.mag;
+    document.getElementById('p4-res').classList.add('show');
+  });
+  if (err) showErr('p4-err', err);
+}
+
+/* ─── P5 ─── */
+async function calcP5() {
+  hideErr('p5-err');
+  const x1=document.getElementById('p5-x1').value, y1=document.getElementById('p5-y1').value,
+        x2=document.getElementById('p5-x2').value, y2=document.getElementById('p5-y2').value;
+  if ([x1,y1,x2,y2].some(v=>v==='')) { showErr('p5-err','Completa los 4 componentes'); return; }
+  const err = await callPython('producto_escalar',[x1,y1,x2,y2], r => {
+    document.getElementById('p5-rdot').textContent = r.dot;
+    document.getElementById('p5-rang').textContent = r.angulo!==null ? r.angulo+'°' : 'Indefinido';
+    document.getElementById('p5-rm1').textContent  = r.mag1;
+    document.getElementById('p5-rm2').textContent  = r.mag2;
+    const badge = document.getElementById('p5-badge');
+    document.getElementById('p5-rel').textContent  = r.relacion;
+    badge.style.display = r.relacion ? 'inline-flex' : 'none';
+    document.getElementById('p5-res').classList.add('show');
+  });
+  if (err) showErr('p5-err', err);
+}
+
+/* ─── P6 ─── */
+async function calcP6() {
+  hideErr('p6-err');
+  const v0=document.getElementById('p6-v0').value, ang=document.getElementById('p6-ang').value;
+  if ([v0,ang].some(v=>v==='')) { showErr('p6-err','Completa todos los campos'); return; }
+  const err = await callPython('proyectil',[v0,ang], r => {
+    document.getElementById('p6-rr').textContent  = r.R;
+    document.getElementById('p6-rh').textContent  = r.H;
+    document.getElementById('p6-rt').textContent  = r.t;
+    document.getElementById('p6-rvx').textContent = r.vx;
+    document.getElementById('p6-rvy').textContent = r.vy;
+    document.getElementById('p6-res').classList.add('show');
+  });
+  if (err) showErr('p6-err', err);
+}
+
+/* ─── Enter key ─── */
+document.addEventListener('keydown', e => {
+  if (e.key!=='Enter') return;
+  const active = document.querySelector('.panel.active');
+  if (!active) return;
+  const id = active.id.replace('panel-','');
+  const map = {p1:calcP1,p2:calcP2,p3:calcP3,p4:calcP4,p5:calcP5,p6:calcP6};
+  if (map[id]) map[id]();
+});
+</script>
+</body>
+</html>
